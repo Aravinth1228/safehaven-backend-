@@ -167,9 +167,13 @@ relayer.initialize().then(() => {
   console.log('⚠️  Blockchain Relayer not initialized (contracts may not be deployed yet)');
 });
 
-// Import blockchain routes
+// Import routes
+const apiRoutes = require('./routes/api');
 const blockchainRoutes = require('./routes/blockchain');
 const blockchainDangerZonesRoutes = require('./routes/blockchain-danger-zones');
+
+// Mount routes
+app.use('/api', apiRoutes);
 app.use('/api/blockchain', blockchainRoutes);
 app.use('/api/blockchain/danger-zones', blockchainDangerZonesRoutes);
 
